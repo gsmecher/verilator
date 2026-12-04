@@ -938,7 +938,8 @@ public:
         if (nodep->method() == VCMethod::FORCE_READ_SEL) {
             emitIQW(nodep);
             if (nodep->isWide()) puts("<" + cvtToStr(nodep->dtypep()->widthWords()) + ">");
-        } else if (nodep->method() == VCMethod::ARRAY_SLICE) {
+        } else if (nodep->method() == VCMethod::ARRAY_SLICE
+                   || nodep->method() == VCMethod::ARRAY_SLICE_REF) {
             // VlUnpacked::slice<N_Out>(loIdx) - N_Out is the (fixed) result array size
             const AstUnpackArrayDType* const adtypep
                 = VN_AS(nodep->dtypep()->skipRefp(), UnpackArrayDType);
@@ -2001,10 +2002,10 @@ public:
 
     // Default
     void visit(AstNode* nodep) override {  // LCOV_EXCL_START
-        putns(nodep, "\n???? // "s + nodep->prettyTypeName() + "\n");
+        putns(nodep, "\n???? // "s + nodep->prettyTypeNameQ() + "\n");
         iterateChildrenConst(nodep);
         if (!v3Global.opt.lintOnly()) {  // An internal problem, so suppress
-            nodep->v3fatalSrc("Unknown node type reached emitter: " << nodep->prettyTypeName());
+            nodep->v3fatalSrc("Unknown node type reached emitter: " << nodep->prettyTypeNameQ());
         }
     }  // LCOV_EXCL_STOP
 
